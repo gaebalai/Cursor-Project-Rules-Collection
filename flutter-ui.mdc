@@ -1,0 +1,68 @@
+---
+description: Apply this rule when implementing UI
+globs: 
+alwaysApply: false
+---
+# UI 구현 시 적용해야 할 규칙
+
+UI를 구현할 때는 아래의 규칙을 따르세요.
+
+## 디자인 시스템 사용 우선 순위
+
+- `packages/design_system_ui` 디렉토리에 디자인 시스템이 정의되어 있습니다.
+  - 디자인 시스템의 코드는 수정하지 마세요.
+- 대부분의 UI 컴포넌트는 디자인 시스템에 존재하므로, 구현 전에 아래의 디자인 시스템 컴포넌트 목록을 확인하여 사용할 수 있는 컴포넌트가 있는지 체크하세요.
+  - 디자인 시스템에 없는 경우에만 새로 구현합니다.
+- 색상은 `@design_system_colors.dart` 에 정의되어 있습니다.
+- 폰트 스타일은 `@design_system_text_style.dart` 에 정의되어 있습니다.
+
+## Figma MCP 사용 규칙
+
+- Figma URL이 지정된 경우 반드시 Figma MCP를 사용하세요.
+- 전체 파일을 가져오면 시간이 오래 걸리거나 용량 문제로 오류가 발생할 수 있으니, 지정된 node만 가져오도록 범위를 제한하세요.
+- Figma에서도 디자인 시스템 컴포넌트가 사용된 경우가 많으니, 디자인 시스템 컴포넌트 목록을 확인하여 해당하는 컴포넌트를 사용하세요.
+  - 없는 경우에만 새로 구현합니다.
+- 텍스트/색상 값은 반드시 디자인 파일과 동일하고, 디자인 시스템에 정의된 값을 사용하세요.
+- Padding, Margin 등의 값도 반드시 디자인 파일과 동일하게 구현하세요.
+
+## UI 구현 규칙
+
+- 적절한 단위로 Section을 나누어 body가 지나치게 비대해지지 않도록 합니다.
+- BottomNavigationBar는 이미 `@app_navigation_bar.dart` 에 구현되어 있으므로, Figma 디자인에 있더라도 새로 구현할 필요 없습니다.
+- UI 구현 단계에서 Riverpod를 사용하지 않습니다.
+- 유사한 UI를 구현할 때는 공통 컴포넌트를 만들어 재사용하세요.
+
+## UI 구현 위치
+
+UI는 `lib/presentation/` 디렉토리 하위에 구현합니다.
+디렉토리 구조 예시:
+
+presentation/
+└── xxx/             # 기능별 xxx 페이지 디렉토리 생성
+   ├── xxx_page.dart # 페이지의 레이아웃(Scaffold 등)만 작성
+   ├── xxx_body.dart # Scaffold의 body를 관리
+   ├── components/   # body의 Section/Component를 관리
+
+
+## 이미지 파일 규칙
+
+- 이미지 파일은`assets`디렉토리에 저장합니다.
+- 기존 디렉토리에 구현 기능이 없을 때만 새 디렉토리를 만듭니다.
+- 새 디렉토리를 만들면 `@pubspec.yaml` 에 경로를 등록해야 합니다.
+- `flutter_gen`패키지를 사용하므로 이미지 추가 후에는 반드시 `build_runner`를 실행하세요.
+- UI 구현 시에는 `Image.assets('')` 대신 `Assets.path` 형식으로 `flutter_gen`을 사용해 작성하세요.
+- Figma에서 이미지를 가져올 수 있으면 가져와 사용합니다.
+
+## 참고 파일
+
+UI 구현 방법은 아래 파일들을 참고하세요.
+- `@main_page.dart` 
+- `@main_section.dart`
+
+# 디자인 시스템 컴포넌트 목록
+
+- **app_bar.dart** - 앱바
+- **bottom_navigation_bar.dart** - 하단 내비게이션 바
+- **chip.dart** - 칩 컴포넌트
+- **dialog.dart** - 다이얼로그
+

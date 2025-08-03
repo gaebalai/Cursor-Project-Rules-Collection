@@ -1,0 +1,27 @@
+---
+description: React/TypeScript 프로젝트 개발 규약  
+globs: ["src/**/*.tsx", "src/**/*.ts", "components/**/*.tsx"]
+alwaysApply: true
+---
+
+## React/TypeScript 개발 규칙
+
+1. **컴포넌트 설계**
+   - 함수형 컴포넌트(Function Component)를 사용합니다.
+   - Props는 반드시 타입 정의를 해야 합니다.
+   - 하나의 파일에는 하나의 컴포넌트만 포함시킵니다.
+
+2. **네이밍 규칙**
+   - 컴포넌트 이름은 PascalCase (예: UserProfile)
+   - 파일 이름도 PascalCase (예: UserProfile.tsx)
+   - 함수명과 변수명은 camelCase (예: handleSubmit)
+
+3. **타입 안정성**
+   - any 사용은 금지, 필요한 경우 unknown을 고려합니다.
+   - Props는 반드시 interface 또는 type으로 정의해야 합니다.
+   - State(상태)의 타입도 명시적으로 지정해야 합니다.
+
+4. **스타일 작성**
+   - CSS Modules 또는 Styled Components 중 하나를 사용합니다.
+   - 인라인 스타일 사용은 지양합니다.
+   - 반응형 디자인(responsive design)을 고려한 스타일링을 권장합니다.
